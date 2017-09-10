@@ -219,7 +219,9 @@ This service updates user's information. This service updates user's information
 
         { app: { datalink: { owners: [ { userId: "1234567890" } ] } }, vendor: '1234567890' } 
 
-then `updateObjectIds` should be: `[['app', 'datalink', 'owners', '0', 'userId'], ['vendor']]`
+then `updateObjectIds` should be: 
+
+        [['app', 'datalink', 'owners', '0', 'userId'], ['vendor']]
 
 ### Output
 
