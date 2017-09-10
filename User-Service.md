@@ -205,7 +205,7 @@ If the token is valid given the information it returns `true` otherwise it retur
 
 <a name="updateUser">
 
-## updateUser
+## updateUser (UserService)
 
 This service updates user's information. This service updates user's information by native MongoDB update operation.
 
@@ -226,5 +226,21 @@ then `updateObjectIds` should be:
 ### Output
 
 If the update operation is successful it returns `true` otherwise it rejects the error.
+
+</a>
+
+<a name="getClientVendor">
+
+## getClientVendor (ClientVendorService)
+
+This service returns the list of vendors that the user has access to them. It first find those vendor IDs that the user has subscribed to them then it retrieves the vendors information based on their IDs.
+
+### Input
+
+**email**: (String) Email of the user to find accessible vendors for him/her.
+
+### Output
+
+If the user has access to some vendors a list of vendors, it returns a list of vendors otherwise it reject the error: `Without Vendor`
 
 </a>
