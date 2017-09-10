@@ -154,3 +154,31 @@ This service registers a new user. It first checks whether the user has a unique
 ### Output 
 
 **User**: The object of the new user without sensitive data.
+
+<a name="checkUserStatus">
+
+## checkUserStatus
+
+This service checks whether or not the given user has been:
+
+1. Deleted
+2. Active 
+3. Verified.
+
+The process for `vendor` and `retailer` role is the same. These kind of users could be deleted/active if the corresponding field in their DB entries in root level or app level is set to true. But for `standardUser` there is further constraint and the could be deleted/active if the corresponding field in the owner part of their DB entry is set to true. The verification status is the same for all users and it depends on whether the user has verified his/her email or not.
+
+### Input
+
+**user**: (Object) The user to analyze its status.
+
+**appName**: (String) The name of the app that users belongs to it. 
+
+### Output
+
+This service would returns an object of the form:
+
+        { verified: Boolean,
+          active:   Boolean
+          deleted:  Boolean }
+
+</a>
