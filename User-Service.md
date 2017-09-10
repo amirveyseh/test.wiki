@@ -68,3 +68,25 @@ This service returns an object with this structure:
 
         { secret: String,
           token:  String }
+
+## sendNotificationEmail (NotificationService)
+
+This service send an email to the given `User`. It first gets the template from DB based on given `templateKey`. Then it replaces the variables in the template with the given variables in `body`. More information is provided in the description of this argument. Finally it sends the prepared email to the `receiver` by the given `subject`. We have used `nodeMailer` module to send emails.
+
+### Input
+
+**templateKey**: (String) The name of the template to send.
+
+**subject**: (String) Subject of the email.
+
+**receiver**: (String) Email address of the receiver.
+
+**body**: (Object) This argument contains the variable names and their corresponding values. The structure of this argument is as follows:
+
+        { [variableName]: [variableValue] } 
+
+e.g. `{ firstName: 'Dave' }`. Please note that only those variables in the template that are presented in this argument are going to be replaced with the given values and the rest of other variables would be intact. Variables in the template are included between two `#` marks. e.g. `Hello #firstName#`. We have used Regular Expression to replace variables with their given values. 
+
+### Output
+
+If the email is sent successfully `true` will be returned otherwise an error would be rejected by the Promise.
