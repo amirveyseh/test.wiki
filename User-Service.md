@@ -19,6 +19,8 @@ This service retrieves all users in the given `App` that have the given `emails`
 
 </a>
 
+<a name="getUserInAppByEmail">
+
 ## getUserInAppByEmail
 
 This service is similar to [getUsersInAppByEmail](#getUsersInAppByEmail) but would retrieve only one user. You can pass only one email to this service.
@@ -32,3 +34,22 @@ This service is similar to [getUsersInAppByEmail](#getUsersInAppByEmail) but wou
 ### Output
 
 **User**: (Object) The found user. If there is no such user, it returns `null`.
+
+</a> 
+
+## existEmail
+
+This service checks whether there is another user with the given `email` in the given `app` or not. It also determines this user is verified or not. This service uses [getUserInAppByEmail](#getUserInAppByEmail) service.
+
+### Inputs
+
+**appName**: (String) The name of the app to search for user in it.
+
+**email**: (String) User's email to find it in the given app.
+
+### Output
+
+This service returns an object with this structure: 
+
+        { repetitive: Boolean,
+          Verified: Boolean }
