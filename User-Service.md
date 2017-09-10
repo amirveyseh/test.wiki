@@ -244,3 +244,43 @@ This service returns the list of vendors that the user has access to them. It fi
 If the user has access to some vendors a list of vendors, it returns a list of vendors otherwise it reject the error: `Without Vendor`
 
 </a>
+
+<a name="createLoginResponse">
+
+## createLoginResponse (UserService)
+
+This service generate a response object for login process. This response includes the information of the user and whether the user has access to a vendor or not. For finding accessible vendors it uses [getClientVendor](#getClientVendor) service for `retailer` users and for `vendor` users it searches among all `vendor` with the email of the user. If there is a vendor accessible for this user and this user is `retailer` then `isVendorAccess` will be set to `true` and if the user has role `vendor` then the `vendor` and `vendorId` of the response will set to the `vendor name` and `vendor id` of the vendor of the user.
+
+### Input
+
+**user**: (Object) User object 
+
+**appName**: (String) Name of the app this user belongs to.
+
+### Output
+
+Response of this service has this structure:
+
+        { message: String,
+          verified: Boolean,
+          active: Boolean,
+          deleted: Boolean,
+          token: String,
+          userInfo: { 
+              firstname: String,
+              lastname: String,
+              company: Object,
+              addressList: Object,
+              contactList: Object,
+              birthdate: Date,
+              email: String,
+              role: String,
+              createdAt: String,
+              updatedAt: String,
+              additionalInfo: Object,
+              knownUs: Object
+              isVendorAccess[for retailers]: Boolean,
+              vendor[for vendors]: String,
+              vendorId[for vendors]: String } }
+
+</a>
