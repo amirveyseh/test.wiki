@@ -90,3 +90,15 @@ e.g. `{ firstName: 'Dave' }`. Please note that only those variables in the templ
 ### Output
 
 If the email is sent successfully `true` will be returned otherwise an error would be rejected by the Promise.
+
+## hashPassword (UserService)
+
+This service uses `bycrypt` module to hash passwords. We have set the salt argument to `10`.
+
+### Input
+
+**password**: (String) The raw password.
+
+### Output
+
+**hash**: (String) The hashes password.
