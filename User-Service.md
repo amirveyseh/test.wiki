@@ -202,3 +202,27 @@ This service gets a secret code and token with a number that indicates the numbe
 If the token is valid given the information it returns `true` otherwise it returns `false`.
 
 </a>
+
+<a name="updateUser">
+
+## updateUser
+
+This service updates user's information. This service updates user's information by native MongoDB update operation.
+
+### Input
+
+**userId**: (String) The `ID` of the user to update.
+
+**update**: (Object) This object contains the information that should be updated. Other information will not change.
+
+**updateObjectIds**: (Array[Array[String]]) This argument defines the paths in `update` argument that are indeed `ObjectId`. Since we are using separate `DataServer` we can not send ObjectIds and instead we just declares which values in the given object should be replaced by ObjectId. For example, if the `update` argument is : 
+
+        { app: { datalink: { owners: [ { userId: "1234567890" } ] } }, vendor: '1234567890' } 
+
+then `updateObjectIds` should be: `[['app', 'datalink', 'owners', '0', 'userId'], ['vendor']]`
+
+### Output
+
+If the update operation is successful it returns `true` otherwise it rejects the error.
+
+</a>
