@@ -1,4 +1,4 @@
-# Authentication
+# User Service
 
 This is a technical documentation for all services available in `UserService`. It's dedicated for those who want to contribute to the project. For information on how to use the `Authentication API` please refer to <link to the API Documentation>. Please note that all services would return a Promise object and the given types for their outputs is the type of resolved data.
 
@@ -21,7 +21,7 @@ This service retrieves all users in the given `App` that have the given `emails`
 
 ## getUserInAppByEmail
 
-This service is similar to (#getUsersInAppByEmail) but would retrieve only one user. You can pass only one email to this service.
+This service is similar to [getUsersInAppByEmail](#getUsersInAppByEmail) but would retrieve only one user. You can pass only one email to this service.
 
 ### Inputs
 
