@@ -93,7 +93,7 @@ If the email is sent successfully `true` will be returned otherwise an error wou
 
 ## hashPassword (UserService)
 
-This service uses `bycrypt` module to hash passwords. We have set the salt argument to `10`.
+This service uses `bycrypt` module to hash passwords. We have set the salt parameter to `10`.
 
 ### Input
 
@@ -102,3 +102,23 @@ This service uses `bycrypt` module to hash passwords. We have set the salt argum
 ### Output
 
 **hash**: (String) The hashes password.
+
+## removeSecretData (UserService)
+
+This service would remove sensitive data from the `User` object before it has been sent to the client. Here's the list of removed data:
+
+1. password
+2. secretCode
+3. verificationCode
+4. resetPasswordSecret
+5. resetPasswordToken
+
+### Input
+
+**appName**: (String) The name of the app that user belongs to.
+
+**user**: (Object) Object of the user
+
+### Output
+
+**User**: (Object) A User object without sensitive data
