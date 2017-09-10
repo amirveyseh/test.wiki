@@ -21,7 +21,7 @@ This service retrieves all users in the given `App` that have the given `emails`
 
 ## getUserInAppByEmail
 
-This service is similar to #getUsersInAppByEmail but would retrieve only one user. You can pass only one email to this service.
+This service is similar to (#getUsersInAppByEmail) but would retrieve only one user. You can pass only one email to this service.
 
 ### Inputs
 
