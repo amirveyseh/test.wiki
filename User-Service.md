@@ -521,3 +521,25 @@ This is a helper service that could be used for [updateUser](#updateUser) to pre
 **update**: (Object) An object that contains both those old fields of the user that should be remained and the updated fields.
 
 </a>
+
+<a name="changePassword">
+
+## changePassword (UserService)
+
+This service changes the password of the user. It checks whether the give `oldPassword` for the requested user is correct or not. If the `oldPassword` is correct the old password will be replaced by the hashed new one. 
+
+### Input 
+
+**appName**: (String) The name of the app.
+
+**userId**: (String) `ID` of the user to change his/her password.
+
+**oldPassword**: (String) The old password of the user.
+
+**newPassword** (String) The new password for the user.
+
+### Output
+
+If the operation is successful it returns `true` otherwise it rejects the error.
+
+</a>
