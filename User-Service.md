@@ -358,3 +358,25 @@ This service performs all the process of logging in the user. First the login re
 The generated login response would be returned by this service.
 
 </a>
+
+<a name="verifyUser">
+
+verifyUser
+
+This service performs verification process for the user. If the user is not `deleted` or `inactive` then the given token will be checked by [verifyVerificationCode](#verifyVerificationCode) service and if the token is valid then the user record in DB will update to `verified` and the user will be notified of this event by [sendNotificationEmail](#sendNotificationEmail) service. Finally the user will be logged in by [logInUser](#logInUser) service. 
+
+### Input
+
+**verificationCode**: (String) The verification code to verify user. 
+
+**appName**: (String) The name of the app.
+
+**email**: (String) The email of the user to verify.
+
+**request**: (Object) The `req` object of the `verify` request. It will be used for saving token data.
+
+### Output
+
+The login response created by [createLoginResponse](#createLoginResponse) service.
+
+</a>
