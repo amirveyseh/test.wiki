@@ -543,3 +543,23 @@ This service changes the password of the user. It checks whether the give `oldPa
 If the operation is successful it returns `true` otherwise it rejects the error.
 
 </a>
+
+<a name="isOwnerOfUser">
+
+## isOwnerOfUser (UserService)
+
+This service checks whether or not the given `userId` is one of the owners of the given `user`.
+
+### Input
+
+**user**: (Object) The object of the user.
+
+**appName** (String) The name of the app.
+
+**userId**: (String) `ID` of the user to check whether or not it is one of the owners of the give `user`.
+
+### Output
+
+If the user with ID `userId` is one of the owners of the given `user` it returns `true' otherwise it returns `false`.
+
+</a>
