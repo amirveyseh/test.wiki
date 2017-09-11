@@ -361,7 +361,7 @@ The generated login response would be returned by this service.
 
 <a name="verifyUser">
 
-verifyUser
+## verifyUser (UserService)
 
 This service performs verification process for the user. If the user is not `deleted` or `inactive` then the given token will be checked by [verifyVerificationCode](#verifyVerificationCode) service and if the token is valid then the user record in DB will update to `verified` and the user will be notified of this event by [sendNotificationEmail](#sendNotificationEmail) service. Finally the user will be logged in by [logInUser](#logInUser) service. 
 
