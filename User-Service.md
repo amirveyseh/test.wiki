@@ -421,6 +421,9 @@ This service will generate new verification code to verify the user. To generate
 
 ### Output
 
-An object that contains `message` and `status` keys.
+An object with this structure: 
+
+        { message: String,
+          status: Boolean }
 
 </a>
