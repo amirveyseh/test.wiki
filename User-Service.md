@@ -501,3 +501,23 @@ An object with this structure:
           status: Boolean }
 
 </a>
+
+<a name="updateUserObject">
+
+## updateUserObject (UserService)
+
+This is a helper service that could be used for [updateUser](#updateUser) to prepare the new user object. It receives the old user object and the app that it belongs to it and also the new user object. This new user object has only those fields that must be updated and the other fields are not set in this object. This service is required because some nested fields in user object like `company` needs to updated by their field. For example we want to update only the name of the company and don't want to change the other information of the company. 
+
+### Input 
+
+**user**: (Object) The old user object.
+
+**appName**: (String) The name of the app.
+
+**update**: (Object) The new user object that contains only those fields that should be updated.
+
+### Output
+
+**update**: (Object) An object that contains both those old fields of the user that should be remained and the updated fields.
+
+</a>
