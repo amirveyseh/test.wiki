@@ -427,3 +427,28 @@ An object with this structure:
           status: Boolean }
 
 </a>
+
+<a name="forgotPassword">
+
+## forgotPassword (UserService)
+
+This service generates a verification code and secret code pair and stores it in the user record in DB and also sends the verification code to the user by email to allow him/her to change his/her password. To generate the codes [generateVerificationCode](#generateVerificationCode) service has been used. The codes are stored in `additionalInfo` of the user in DB.
+
+### Input
+
+**appName**: (String) The name of the app.
+
+**email**: (String) The email of the user. The notification email will be sent to this email.
+
+**notifType**: (String) Currently `email` notification is supported but the user should be able to select between `email` or `sms` notification type to receive the change password verification code.
+
+**link**: (String) The link to be sent to the user int notification email.
+
+### Output
+
+An object with this structure: 
+
+        { message: String,
+          status: Boolean }
+ 
+</a>
