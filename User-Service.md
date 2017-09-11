@@ -314,3 +314,27 @@ This service gathers all information we want to store in the token of logged in 
 **TokenData**: (Object) This object contains the information mentioned in the description of this service.
 
 </a>
+
+<a name="saveToken">
+
+## saveToken (TokenService)
+
+This service saves the information of the given token in `Token` model. Along with token data some extra information including `token expiration date` and `request information` would be saved.
+
+### Input 
+
+**appName**: (String) The name of the app that the token belongs to it**.
+
+**email**: (String) The email of the user.
+
+**userId**: (String) The ID of the user.
+
+**token**: (String) The token.
+
+**request**: (Object) The `req` object of the request. This request could be `login` or `verify` or any other request that needs token generation.
+
+### Output
+
+If the save operation is successful it returns `true` otherwise reject the error.
+
+</a>
