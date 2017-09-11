@@ -563,3 +563,25 @@ This service checks whether or not the given `userId` is one of the owners of th
 If the user with ID `userId` is one of the owners of the given `user` it returns `true' otherwise it returns `false`.
 
 </a>
+
+<a name="changeUserPassword">
+
+## changeUserPassword (UserService)
+
+This service will allow the owner of a user to change the password of his/her sub-user. If the given `userId` is  one of the owners of the user with the given `email` in the given app then the password of the user with that `email` will be updated to the new value and the user will be notified of this change by email.
+
+### Input
+
+**appName**: (String) The name of the app.
+
+**userId**: (String) `ID` of the owner.
+
+**email**: (String) The email of the sub-user that the owner wants to change his/her password. This email also will be used to send notification email.
+
+**password**: (String) The new password for sub-user. This password will be hashed.
+
+### Output
+
+If the process is successful it returns `true` otherwise it returns `false`.
+
+</a>
